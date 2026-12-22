@@ -14,15 +14,18 @@ public class PageController {
         this.pageRepository = pageRepository;
     }
 
-    // GET: Alle Notizen aus der PostgreSQL-Datenbank laden
     @GetMapping
     public List<Page> getAllPages() {
         return pageRepository.findAll();
     }
 
-    // POST: Neue Notiz in der PostgreSQL-Datenbank speichern
     @PostMapping
     public Page createPage(@RequestBody Page page) {
         return pageRepository.save(page);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deletePage(@PathVariable Long id) {
+        pageRepository.deleteById(id);
     }
 }
